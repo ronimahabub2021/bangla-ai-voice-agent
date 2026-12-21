@@ -1,0 +1,17 @@
+# Render Blueprint — Bangla AI Voice Agent (free tier)
+# Repo root-e ei file rekhe Render dashboard theke Blueprint deploy koro.
+services:
+  - type: web
+    name: bangla-ai-voice-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: GEMINI_API_KEY
+        sync: false  # optional, dashboard-e bosao, na dileo cholbe
+      - key: OPENAI_API_KEY
+        sync: false  # optional, dashboard-e bosao, na dileo cholbe
