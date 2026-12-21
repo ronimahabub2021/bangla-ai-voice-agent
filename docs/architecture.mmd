@@ -1,0 +1,9 @@
+flowchart LR
+    U[User speaks Bangla/English] --> B[Browser Web Speech API STT<br/>bn-BD / en-US, Chrome best]
+    B -->|transcript text only| API[FastAPI /api/v1/chat]
+    T[Text input fallback] --> API
+    API --> BRAIN[Rule brain: intent + language<br/>demo/sample business data]
+    BRAIN -. optional env key .-> LLM[Gemini/OpenAI optional]
+    API --> DB[(SQLite history)]
+    API -->|reply + tts_lang| TTS[Browser speechSynthesis TTS]
+    TTS --> U
