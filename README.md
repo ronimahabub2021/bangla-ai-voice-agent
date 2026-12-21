@@ -2,6 +2,8 @@
 
 Bangla + English voice support assistant: speak in the browser, get a spoken reply. **Demo project — sample business data only.**
 
+**Live Demo:** https://bangla-ai-voice-agent.onrender.com (Render free tier — first load may take ~50s to wake)
+
 ## Problem → Solution → Result
 **Problem:** Many Bangladeshi customers are more comfortable speaking Bangla than typing English support forms, and paid voice APIs are a barrier for small businesses.
 **Solution:** Free browser Web Speech API for speech-to-text (bn-BD/en-US) and text-to-speech, with a FastAPI chat brain that understands Bangla script, Banglish, and English support intents (delivery, price, order status, returns, course, human handoff).
