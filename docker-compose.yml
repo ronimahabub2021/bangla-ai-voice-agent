@@ -1,0 +1,8 @@
+services:
+  voice-agent:
+    build: .
+    ports: ["8000:8000"]
+    environment: ["DB_PATH=/app/data/voice_agent.db"]
+    volumes: ["voice-data:/app/data"]
+volumes:
+  voice-data:
