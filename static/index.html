@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangla AI Voice Agent — Demo</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}
+.wrap{max-width:760px;margin:auto}h1{font-size:26px}.card{background:#1e293b;border-radius:16px;padding:20px;margin:14px 0}
+#mic{width:110px;height:110px;border-radius:50%;border:none;background:#0ea5e9;color:#fff;font-size:42px;cursor:pointer}
+#mic.listening{background:#ef4444}button{cursor:pointer} .chip{background:#334155;color:#fff;border:none;border-radius:999px;padding:8px 14px;margin:4px}
+input[type=text]{width:75%;padding:12px;border-radius:10px;border:none} .send{background:#22c55e;color:#fff;border:none;padding:12px 18px;border-radius:10px}
+.msg{margin:8px 0;padding:10px 14px;border-radius:12px}.user{background:#0369a1;text-align:right}.bot{background:#334155}
+select{padding:8px;border-radius:8px}.note{color:#94a3b8;font-size:13px}
+</style></head><body><div class="wrap">
+<h1>🎙️ Bangla AI Voice Agent <small>(Demo / Sample Data)</small></h1>
+<p class="note">Browser voice: Chrome recommended · microphone permission needed · HTTPS or localhost required. No audio is sent to our server — speech recognition runs via your browser (Web Speech API).</p>
+<div class="card" style="text-align:center">
+<label>Language:
+<select id="lang"><option value="bn">বাংলা (bn-BD)</option><option value="en">English (en-US)</option></select></label>
+<label style="margin-left:14px"><input type="checkbox" id="speak" checked> Speak reply (TTS)</label>
+<div style="margin:18px"><button id="mic" title="Tap and speak">🎤</button></div>
+<div id="status">Tap the mic and speak… / মাইকে চাপ দিয়ে বলুন…</div>
+<div id="transcript" class="note"></div>
+</div>
+<div class="card">
+<div>
+<button class="chip" onclick="quick('ডেলিভারি চার্জ কত?')">ডেলিভারি চার্জ কত?</button>
+<button class="chip" onclick="quick('What is the price?')">What is the price?</button>
+<button class="chip" onclick="quick('amar order kothay?')">amar order kothay?</button>
+<button class="chip" onclick="quick('কোর্স সম্পর্কে জানতে চাই')">কোর্স সম্পর্কে জানতে চাই</button>
+<button class="chip" onclick="quick('মানুষের সাথে কথা বলতে চাই')">মানুষের সাথে কথা বলতে চাই</button>
+</div>
+<div id="chat"></div>
+<div style="margin-top:12px"><input type="text" id="text" placeholder="Or type here… / অথবা লিখুন…">
+<button class="send" onclick="sendText()">Send</button></div>
+</div>
+<div class="card"><h3>History (this session)</h3><div id="history" class="note">—</div></div>
+<p class="note">Demo project by Md. Roni Mahabub. Sample business data only — not a real shop.</p>
+</div>
+<script>
+const session='web-'+Math.random().toString(36).slice(2,9);
+const $=id=>document.getElementById(id);
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chat').appendChild(d);d.scrollIntoView();}
+async function ask(message){
+  addMsg(message,'user');
+  const r=await fetch('/api/v1/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({message,session_id:session,language:$('lang').value})});
+  const data=await r.json();
+  addMsg(data.reply,'bot');
+  $('status').textContent='Intent: '+data.intent+' · Language: '+data.language+(data.needs_human?' · Human handoff':'');
+  if($('speak').checked) speak(data.reply,data.tts_lang);
+  loadHistory();
+}
+function speak(text,lang){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;
+  const voices=speechSynthesis.getVoices();
+  const v=voices.find(v=>v.lang&&v.lang.startsWith(lang.slice(0,2)));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+function quick(t){ask(t);}
+function sendText(){const t=$('text').value.trim();if(t){$('text').value='';ask(t);}}
+$('text').addEventListener('keydown',e=>{if(e.key==='Enter')sendText();});
+async function loadHistory(){
+  const r=await fetch('/api/v1/history/'+session);const d=await r.json();
+  $('history').innerHTML=d.messages.map(m=>'<div>'+(m.role==='user'?'🧑':'🤖')+' '+m.text.replace(/</g,'&lt;')+'</div>').join('')||'—';
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$('status').textContent='Speech recognition not supported in this browser — use Chrome, or type below.';$('mic').disabled=true;}
+else{
+  const rec=new SR();rec.interimResults=true;
+  rec.onresult=e=>{let final='',interim='';
+    for(const res of e.results){if(res.isFinal)final+=res[0].transcript;else interim+=res[0].transcript;}
+    $('transcript').textContent=interim||final;
+    if(final)ask(final.trim());};
+  rec.onend=()=>{$('mic').classList.remove('listening');};
+  rec.onerror=e=>{$('status').textContent='Mic error: '+e.error+' (allow microphone, use HTTPS/localhost)';$('mic').classList.remove('listening');};
+  $('mic').onclick=()=>{rec.lang=$('lang').value==='bn'?'bn-BD':'en-US';$('mic').classList.add('listening');$('status').textContent='Listening… / শুনছি…';try{rec.start();}catch(e){}};
+}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+</script></body></html>
