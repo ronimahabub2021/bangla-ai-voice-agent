@@ -2,8 +2,6 @@
 
 Bangla + English voice support assistant: speak in the browser, get a spoken reply. **Demo project — sample business data only.**
 
-**Live Demo:** https://bangla-ai-voice-agent.onrender.com (Render free tier — first load may take ~50s to wake)
-
 ## Problem → Solution → Result
 **Problem:** Many Bangladeshi customers are more comfortable speaking Bangla than typing English support forms, and paid voice APIs are a barrier for small businesses.
 **Solution:** Free browser Web Speech API for speech-to-text (bn-BD/en-US) and text-to-speech, with a FastAPI chat brain that understands Bangla script, Banglish, and English support intents (delivery, price, order status, returns, course, human handoff).
@@ -53,6 +51,41 @@ Rule-based intents in `app/brain.py` with clearly labelled demo/sample prices/po
 ```bash
 python -m pytest -q
 ```
+Measured 2026-12-24: **10/10 pytest tests pass.**
+
+## Evaluation (measured 2026-12-24)
+
+```bash
+python evals/run_evals.py
+```
+
+25 labelled prompts in [`evals/cases.json`](evals/cases.json) — Bangla
+script, English, and Banglish (Roman Bangla) — run against the real
+`/api/v1/chat` endpoint, checking intent, language mirroring, human-handoff
+flag, `tts_lang` consistency, and demo labelling. **Scope: this evaluates
+the text brain only.** It says nothing about microphone capture, browser
+speech-to-text accuracy, or TTS voice quality, which depend on the user's
+browser/OS.
+
+| Group | Result (all checks) |
+|---|---|
+| Bangla script | 7/8 = 87.5% |
+| English | 8/9 = 88.9% |
+| Banglish | 6/8 = 75.0% |
+| Intent accuracy | 22/25 = 88.0% |
+| Language-mirroring accuracy | 24/25 = 96.0% |
+| **Overall** | **21/25 = 84.0%** |
+
+The eval found and fixed two real bugs (before: 19/25): substring matching
+made "hi" fire inside "this" (any question containing "this" became a
+greeting), and first-match intent ordering let a generic phrase beat a
+specific one — now ASCII keywords match on word boundaries and the longest
+matched keyword wins. The 4 remaining failures are keyword-coverage limits,
+kept visible instead of teaching to the test: exchange phrasing in Bangla
+and English ("বদলে দিতে পারবেন?", "exchange this item"), Banglish "ferot"
+without "taka", and an unknown-topic Banglish prompt whose words are not in
+the language-detection list (answered with the English fallback). Expanding
+synonym coverage and re-testing on fresh cases is the roadmap fix.
 
 ## Deployment (free tier)
 Render/Railway/HF Spaces Docker deploy; HTTPS from the platform enables mic. SQLite history resets on ephemeral free tiers — use a persistent volume or Postgres for production. Verify live URL + mic before claiming a live demo.
