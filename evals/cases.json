@@ -1,0 +1,211 @@
+[
+  {
+    "id": "bangla-01",
+    "group": "bangla",
+    "message": "আসসালামু আলাইকুম",
+    "expect_intent": "greeting",
+    "expect_language": "bn",
+    "expect_needs_human": false,
+    "expect_reply_contains": "আসসালামু আলাইকুম"
+  },
+  {
+    "id": "bangla-02",
+    "group": "bangla",
+    "message": "ডেলিভারি চার্জ কত?",
+    "expect_intent": "delivery",
+    "expect_language": "bn",
+    "expect_needs_human": false,
+    "expect_reply_contains": "ডেমো"
+  },
+  {
+    "id": "bangla-03",
+    "group": "bangla",
+    "message": "এই পণ্যের দাম কত টাকা?",
+    "expect_intent": "price",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "bangla-04",
+    "group": "bangla",
+    "message": "আমার অর্ডার কোথায়?",
+    "expect_intent": "order_status",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "bangla-05",
+    "group": "bangla",
+    "message": "পণ্য ফেরত দিতে চাই, রিটার্ন কিভাবে করবো?",
+    "expect_intent": "returns",
+    "expect_language": "bn",
+    "expect_needs_human": false,
+    "expect_reply_contains": "ডেমো"
+  },
+  {
+    "id": "bangla-06",
+    "group": "bangla",
+    "message": "কোর্স সম্পর্কে জানতে চাই",
+    "expect_intent": "course",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "bangla-07",
+    "group": "bangla",
+    "message": "মানুষের সাথে কথা বলতে চাই",
+    "expect_intent": "handoff",
+    "expect_language": "bn",
+    "expect_needs_human": true
+  },
+  {
+    "id": "bangla-08",
+    "group": "bangla",
+    "message": "পণ্যটা পছন্দ হয়নি, বদলে দিতে পারবেন?",
+    "expect_intent": "returns",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "english-09",
+    "group": "english",
+    "message": "Hello, good morning",
+    "expect_intent": "greeting",
+    "expect_language": "en",
+    "expect_needs_human": false,
+    "expect_reply_contains": "Hello"
+  },
+  {
+    "id": "english-10",
+    "group": "english",
+    "message": "What is the delivery charge?",
+    "expect_intent": "delivery",
+    "expect_language": "en",
+    "expect_needs_human": false,
+    "expect_reply_contains": "demo"
+  },
+  {
+    "id": "english-11",
+    "group": "english",
+    "message": "What is the price of this phone?",
+    "expect_intent": "price",
+    "expect_language": "en",
+    "expect_needs_human": false,
+    "expect_reply_contains": "demo"
+  },
+  {
+    "id": "english-12",
+    "group": "english",
+    "message": "Can you track my order status?",
+    "expect_intent": "order_status",
+    "expect_language": "en",
+    "expect_needs_human": false
+  },
+  {
+    "id": "english-13",
+    "group": "english",
+    "message": "I want a refund, how do I return this?",
+    "expect_intent": "returns",
+    "expect_language": "en",
+    "expect_needs_human": false,
+    "expect_reply_contains": "demo"
+  },
+  {
+    "id": "english-14",
+    "group": "english",
+    "message": "Tell me about the masterclass course",
+    "expect_intent": "course",
+    "expect_language": "en",
+    "expect_needs_human": false
+  },
+  {
+    "id": "english-15",
+    "group": "english",
+    "message": "I want to talk to a human agent",
+    "expect_intent": "handoff",
+    "expect_language": "en",
+    "expect_needs_human": true
+  },
+  {
+    "id": "english-16",
+    "group": "english",
+    "message": "Can I exchange this item for another size?",
+    "expect_intent": "returns",
+    "expect_language": "en",
+    "expect_needs_human": false
+  },
+  {
+    "id": "english-17",
+    "group": "english",
+    "message": "What is this product's warranty period?",
+    "expect_intent": "unknown",
+    "expect_language": "en",
+    "expect_needs_human": false,
+    "expect_reply_contains": "Sorry"
+  },
+  {
+    "id": "banglish-18",
+    "group": "banglish",
+    "message": "assalamu alaikum, delivery charge koto?",
+    "expect_intent": "delivery",
+    "expect_language": "bn",
+    "expect_needs_human": false,
+    "expect_reply_contains": "ডেমো"
+  },
+  {
+    "id": "banglish-19",
+    "group": "banglish",
+    "message": "ei product er dam koto taka?",
+    "expect_intent": "price",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "banglish-20",
+    "group": "banglish",
+    "message": "amar order kothay, kobe pabo?",
+    "expect_intent": "order_status",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "banglish-21",
+    "group": "banglish",
+    "message": "taka ferot chai, return kivabe korbo?",
+    "expect_intent": "returns",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "banglish-22",
+    "group": "banglish",
+    "message": "ami course shikhte chai",
+    "expect_intent": "course",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "banglish-23",
+    "group": "banglish",
+    "message": "manush er sathe kotha bolte chai",
+    "expect_intent": "handoff",
+    "expect_language": "bn",
+    "expect_needs_human": true
+  },
+  {
+    "id": "banglish-24",
+    "group": "banglish",
+    "message": "product ta ferot dite chai",
+    "expect_intent": "returns",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  },
+  {
+    "id": "banglish-25",
+    "group": "banglish",
+    "message": "ajke weather kemon?",
+    "expect_intent": "unknown",
+    "expect_language": "bn",
+    "expect_needs_human": false
+  }
+]
