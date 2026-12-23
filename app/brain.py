@@ -29,16 +29,29 @@ def detect_language(text: str, requested: str | None = None) -> str:
         return "bn"
     banglish = ["koto", "kobe", "amar", "chai", "kothay", "taka", "dam", "pabo", "shikhte", "ferot", "manush"]
     low = text.lower()
-    if any(w in low for w in banglish):
+    # Word boundaries: substring matching made "dam" fire inside "damage".
+    if any(re.search(rf"\b{re.escape(w)}\b", low) for w in banglish):
         return "bn"
     return "en"
 
+def _key_matches(key: str, low: str, text: str) -> bool:
+    if key.isascii():
+        # Word boundaries: substring matching made "hi" fire inside "this",
+        # so any question containing "this" was classified as a greeting.
+        return re.search(rf"\b{re.escape(key)}\b", low) is not None
+    return key in text
+
 def classify(text: str) -> str:
+    """Longest matched keyword wins, so a specific phrase ("order kothay")
+    beats a generic one ("kobe pabo") instead of list order deciding.
+    Ties keep the INTENTS list order (handoff first)."""
     low = text.lower()
+    best_intent, best_len = "unknown", 0
     for intent, keys in INTENTS:
-        if any(k in low or k in text for k in keys):
-            return intent
-    return "unknown"
+        for key in keys:
+            if len(key) > best_len and _key_matches(key, low, text):
+                best_intent, best_len = intent, len(key)
+    return best_intent
 
 REPLIES = {
     "greeting": {
